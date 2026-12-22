@@ -13,15 +13,15 @@ class Tests(unittest.TestCase):
             self.assertTrue(app.run(folder, 'write list "blue"') == "blue")
             self.assertTrue(app.run(folder, "previous list") == "red")
             self.assertTrue(app.run(folder, "read list") == "red")
-            original = app.app.run(folder, "show")
-            app.app.run(folder, "backup")
+            original = app.run(folder, "show")
+            app.run(folder, "backup")
             (folder / app.STATE).write_text("{")
             with self.assertRaises(ValueError):
-                app.app.run(folder, "show")
-            self.assertEqual(app.app.run(folder, "restore"), original)
+                app.run(folder, "show")
+            self.assertEqual(app.run(folder, "restore"), original)
             with self.assertRaises((ValueError, KeyError, TypeError, IndexError)):
-                app.app.run(folder, "unknown-command")
-            self.assertEqual(app.app.run(folder, "show"), original)
+                app.run(folder, "unknown-command")
+            self.assertEqual(app.run(folder, "show"), original)
 
 
 if __name__ == "__main__":
